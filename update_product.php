@@ -2,6 +2,8 @@
 header('Content-Type: application/json');
 
 include 'db.php';
+include 'auth.php';
+require_admin();
 
 // Log the POST data
 

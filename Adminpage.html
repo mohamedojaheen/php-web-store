@@ -375,13 +375,16 @@
                 const productCard = document.createElement('div');
                 productCard.className = 'col';
                 productCard.dataset.id = product.id; // Assign unique ID
+                // Product text is stored input, so escape it before building the card.
+                const safe = Object.fromEntries(Object.entries(product).map(([key, value]) =>
+                  [key, String(value ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)]));
                 productCard.innerHTML = `
                     <div class="card shadow-sm">
-                        <img src="${product.image}" class="card-img-top" alt="${product.name}">
+                        <img src="${safe.image}" class="card-img-top" alt="${safe.name}">
                         <div class="card-body">
-                            <h5 class="card-title">${product.name}</h5>
-                            <p class="card-text">${product.description}</p>
-                            <p class="card-price">$${product.price}</p>
+                            <h5 class="card-title">${safe.name}</h5>
+                            <p class="card-text">${safe.description}</p>
+                            <p class="card-price">$${safe.price}</p>
                             <div class="d-flex justify-content-between align-items-center">
                                 <div class="btn-group">
                                     <button type="button" class="btn btn-sm btn-outline-secondary" onclick="showEditModal(this)">Edit</button>

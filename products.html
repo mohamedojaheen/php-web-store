@@ -395,13 +395,16 @@
               // Create product card
               const productCard = document.createElement('div');
               productCard.className = 'col';
+              // Product text is stored input, so escape it before building the card.
+              const safe = Object.fromEntries(Object.entries(product).map(([key, value]) =>
+                [key, String(value ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)]));
               productCard.innerHTML = `
                 <div class="card shadow-sm">
-                  <img src="${product.image || 'Images/default.jpg'}" class="card-img-top" alt="${product.name}">
+                  <img src="${safe.image || 'Images/default.jpg'}" class="card-img-top" alt="${safe.name}">
                   <div class="card-body">
-                    <h5 class="card-title">${product.name}</h5>
-                    <p class="card-text">${product.description}</p>
-                    <p class="card-price">$${product.price}</p>
+                    <h5 class="card-title">${safe.name}</h5>
+                    <p class="card-text">${safe.description}</p>
+                    <p class="card-price">$${safe.price}</p>
                     <div class="d-flex justify-content-between align-items-center">
                       <button type="button" class="btn btn-sm btn-outline-secondary">View</button>
                       <button type="button" class="btn btn-sm btn-outline-secondary">Buy</button>

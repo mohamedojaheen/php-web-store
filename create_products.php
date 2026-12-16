@@ -1,5 +1,7 @@
 <?php
 include 'db.php';
+include 'auth.php';
+require_admin();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = $_POST['name'];

@@ -3,6 +3,8 @@ header('Content-Type: application/json');
 
 // Include database connection
 include 'db.php'; // Adjust the path if necessary
+include 'auth.php';
+require_admin();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = $_POST['id'];
