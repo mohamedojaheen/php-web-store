@@ -4,7 +4,6 @@ header('Content-Type: application/json');
 include 'db.php';
 
 // Log the POST data
-file_put_contents('debug_update.log', print_r($_POST, true));
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = $_POST['id'] ?? null;
